@@ -1,0 +1,4 @@
+user_id,name,notify_threshold,digest_threshold
+demo-user,Vishnu,0.85,0.55
+user_1,Alice,0.80,0.50
+user_2,Bob,0.90,0.60

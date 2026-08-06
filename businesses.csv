@@ -1,0 +1,6 @@
+business_id,business_name,category,spam_score
+b1,HDFC Bank,finance,0.02
+b2,Uber,travel,0.15
+b3,Amazon Deals,shopping,0.85
+b4,Zomato Offers,food,0.60
+b5,Swiggy Support,food,0.10

@@ -1,0 +1,9 @@
+user_id,sender,category,action,timestamp
+demo-user,Mom,family,replied,2026-08-01 10:00:00
+demo-user,College Admin,education,opened,2026-08-01 11:30:00
+demo-user,Amazon Deals,shopping,ignored,2026-08-01 12:00:00
+demo-user,Zomato Offers,food,ignored,2026-08-01 12:15:00
+demo-user,Swiggy Support,food,opened,2026-08-01 13:00:00
+demo-user,HDFC Bank,finance,replied,2026-08-01 14:10:00
+demo-user,Spam Bot,spam,reported_spam,2026-08-01 15:00:00
+user_1,Alice Friend,personal,replied,2026-08-01 10:30:00

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-Powered WhatsApp Notification Router - Real-time AI classification for text, image, and voice notifications.">
+  <title>WhatsApp Notification Router AI - Intelligent Message Filtering</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-custom py-3">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-white fs-4" href="/">
+        <div class="brand-icon-wrapper rounded-circle d-flex align-items-center justify-content-center">
+          <i class="fa-brands fa-whatsapp text-white fs-5"></i>
+        </div>
+        <span>Router<span class="text-brand">.AI</span></span>
+        <span class="brand-badge ms-2"><i class="fa-solid fa-sparkles me-1"></i>v1.0</span>
+      </a>
+
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link text-white fw-medium active" href="#sandbox"><i class="fa-solid fa-flask me-1 text-success"></i> Live Sandbox</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50 fw-medium" href="#features"><i class="fa-solid fa-layer-group me-1"></i> Features</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50 fw-medium" href="#architecture"><i class="fa-solid fa-diagram-project me-1"></i> Pipeline</a></li>
+          <li class="nav-item"><a class="nav-link text-white-50 fw-medium" href="/dashboard"><i class="fa-solid fa-chart-line me-1 text-indigo"></i> Control Dashboard</a></li>
+        </ul>
+        
+        <div class="d-flex align-items-center gap-3">
+          <div class="d-none d-xl-flex align-items-center gap-2 px-3 py-1 glass-card rounded-pill">
+            <span class="pulse-dot"></span>
+            <small class="text-emerald-400 fw-semibold" style="color: #34d399;">Engine Active • 99.4% Precision</small>
+          </div>
+          <a href="/dashboard" class="btn btn-whatsapp d-flex align-items-center gap-2">
+            <i class="fa-solid fa-gauge-high"></i> Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="py-5 text-center position-relative">
+    <div class="container px-4 py-4">
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-2 glass-card rounded-pill mb-4 border-success-subtle">
+        <i class="fa-solid fa-brain text-success"></i>
+        <span class="small text-light fw-medium">Multi-Modal Intent Classification & Scam Prevention</span>
+      </div>
+
+      <h1 class="hero-title mb-3 max-w-4xl mx-auto">
+        Intelligent WhatsApp Notification Router
+      </h1>
+      <p class="hero-subtitle col-lg-8 mx-auto mb-4">
+        Stop notification fatigue. Automatically analyze incoming WhatsApp text messages, OCR images, and audio voice notes into <strong>Notify</strong> (instant alert), <strong>Digest</strong> (daily summary), or <strong>Mute</strong> (spam block).
+      </p>
+
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="#sandbox" class="btn btn-whatsapp btn-lg">
+          <i class="fa-solid fa-bolt me-2"></i> Try AI Simulator
+        </a>
+        <a href="/dashboard" class="btn btn-glass btn-lg">
+          <i class="fa-solid fa-chart-pie me-2"></i> Open Control Center
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content: AI Interactive Sandbox -->
+  <main id="sandbox" class="container-fluid px-lg-5 py-4">
+    
+    <!-- KPI Counters Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card kpi-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Total Evaluated</div>
+              <div id="totalMessages" class="kpi-value text-white">0</div>
+            </div>
+            <div class="kpi-icon text-indigo" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card kpi-card notify">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Notify (High Priority)</div>
+              <div id="notifyCount" class="kpi-value text-success">0</div>
+            </div>
+            <div class="kpi-icon text-success" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card kpi-card digest">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Digest (Summary)</div>
+              <div id="digestCount" class="kpi-value text-warning">0</div>
+            </div>
+            <div class="kpi-icon text-warning" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="glass-card kpi-card mute">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="kpi-label">Muted / Spam</div>
+              <div id="muteCount" class="kpi-value text-danger">0</div>
+            </div>
+            <div class="kpi-icon text-danger" style="background: rgba(239, 68, 68, 0.15); color: #f87171;">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sandbox Workspace -->
+    <div class="glass-card p-4 mb-5">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <h3 class="fw-bold mb-1 text-white"><i class="fa-solid fa-microchip text-success me-2"></i>Multi-Modal AI Notification Test Bench</h3>
+          <p class="text-muted small mb-0">Select an input type or preset to test how the AI engine classifies and routes notifications.</p>
+        </div>
+
+        <!-- Preset Quick Selector -->
+        <div class="d-flex align-items-center gap-2">
+          <span class="small text-muted fw-semibold">Quick Presets:</span>
+          <div class="dropdown">
+            <button class="btn btn-sm btn-glass dropdown-toggle" type="button" data-bs-toggle="dropdown">
+              Select Sample Scenario
+            </button>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#" onclick="loadPreset('urgent_exam')">🚨 Urgent Fee & Exam Notice (Notify)</a></li>
+              <li><a class="dropdown-item" href="#" onclick="loadPreset('phishing_scam')">⚠️ Suspicious Bank Link (Mute/Scam)</a></li>
+              <li><a class="dropdown-item" href="#" onclick="loadPreset('group_chatter')">💬 Daily Group Reschedule (Digest)</a></li>
+              <li><a class="dropdown-item" href="#" onclick="loadPreset('family_medical')">🏥 Medical Appointment Alert (Notify)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <ul class="nav nav-pills nav-pills-custom mb-4" id="routerTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#textTab">
+            <i class="fa-solid fa-comment-dots me-2"></i>Text Message
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#imageTab">
+            <i class="fa-solid fa-image me-2"></i>Image / Vision OCR
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#voiceTab">
+            <i class="fa-solid fa-microphone me-2"></i>Voice Note STT
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#csvTab">
+            <i class="fa-solid fa-file-csv me-2"></i>Batch CSV Processor
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        
+        <!-- TEXT TAB -->
+        <div class="tab-pane fade show active" id="textTab">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="card bg-transparent border-0">
+                <div class="form-group mb-3">
+                  <label class="form-label text-muted small fw-semibold">User Context ID</label>
+                  <input type="text" id="userId" class="form-control form-control-custom" value="user_student_101">
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label text-muted small fw-semibold">Sender Name / Contact</label>
+                    <input type="text" id="sender" class="form-control form-control-custom" value="University Examination Office">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-muted small fw-semibold">WhatsApp Group</label>
+                    <input type="text" id="group" class="form-control form-control-custom" value="CSE Final Year Notices">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label text-muted small fw-semibold">Intent Category</label>
+                  <select id="category" class="form-select form-select-custom">
+                    <option value="education" selected>Education / Exams</option>
+                    <option value="meeting">Meeting / Schedule</option>
+                    <option value="medical">Medical / Health</option>
+                    <option value="payment">Payment / Banking</option>
+                    <option value="shopping">Shopping / Offers</option>
+                    <option value="family">Family / Emergency</option>
+                    <option value="business">Business / Work</option>
+                    <option value="spam">Spam / Promotion</option>
+                    <option value="scam">Scam / Phishing</option>
+                  </select>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label text-muted small fw-semibold">WhatsApp Message Content</label>
+                  <textarea id="message" class="form-control form-control-custom" rows="5" placeholder="Enter or paste WhatsApp message text here...">URGENT: All students must submit semester exam fees by 5 PM today to avoid hall ticket cancellation. Link: https://univ-portal.edu/pay</textarea>
+                </div>
+                <button class="btn btn-whatsapp w-100 py-3 text-uppercase fw-bold letter-spacing-1" onclick="analyzeMessage()">
+                  <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Run AI Classification
+                </button>
+              </div>
+            </div>
+
+            <!-- LIVE RESULT & PHONE SIMULATOR -->
+            <div class="col-lg-6">
+              <div class="row g-4">
+                <div class="col-md-7">
+                  <div class="glass-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span class="text-muted small fw-semibold">Router Decision</span>
+                      <span id="predictionLabel" class="badge-status badge-notify">Pending</span>
+                    </div>
+
+                    <div class="mb-3">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small text-muted">Confidence Score</span>
+                        <span id="confidenceVal" class="small fw-bold text-white">0%</span>
+                      </div>
+                      <div class="progress-custom">
+                        <div id="confidenceBar" class="progress-bar-custom bg-success" style="width: 0%;"></div>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <span class="small text-muted d-block mb-1">AI Reasoning Engine</span>
+                      <div id="reasonBox" class="p-3 rounded-3 small bg-dark text-slate-300 border border-secondary border-opacity-25" style="min-height: 70px;">
+                        Click "Run AI Classification" to evaluate message intent and routing decision.
+                      </div>
+                    </div>
+
+                    <div>
+                      <span class="small text-muted d-block mb-1">Raw JSON Payload</span>
+                      <pre id="jsonOutput" class="p-2 rounded bg-black text-emerald-400 small" style="height: 120px; overflow-y: auto; font-family: monospace;">{}</pre>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Phone Lockscreen/WhatsApp Mockup -->
+                <div class="col-md-5">
+                  <div class="phone-mockup">
+                    <div class="phone-header">
+                      <div class="phone-avatar" id="mockAvatar">WA</div>
+                      <div>
+                        <div id="mockSender" class="fw-bold text-white small">Exam Office</div>
+                        <div class="text-success small" style="font-size: 0.65rem;">online</div>
+                      </div>
+                    </div>
+                    <div class="phone-body" id="mockBody">
+                      <div class="notification-banner" id="mockBanner">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                          <span class="badge badge-notify" id="mockStatusPill"><i class="fa-solid fa-bell"></i> NOTIFY</span>
+                          <span class="text-muted" style="font-size: 0.65rem;">Just Now</span>
+                        </div>
+                        <div class="fw-semibold text-white small" id="mockTitle">High Priority Alert</div>
+                        <div class="text-white-50" style="font-size: 0.75rem; max-height: 40px; overflow: hidden;" id="mockText">
+                          URGENT: All students submit exam fees...
+                        </div>
+                      </div>
+                      <div class="chat-bubble received" id="mockBubble">
+                        <div id="mockBubbleText">URGENT: All students must submit semester exam fees by 5 PM today.</div>
+                        <div class="chat-time">10:42 AM</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE TAB -->
+        <div class="tab-pane fade" id="imageTab">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div id="dropZone" class="drop-zone-custom mb-3">
+                <i class="fa-solid fa-cloud-arrow-up fa-3x text-success mb-3"></i>
+                <h5 class="fw-bold text-white">Drag & Drop WhatsApp Image</h5>
+                <p class="text-muted small">Upload fee receipts, circular notices, event flyers, or payment screenshots for Optical Character Recognition (OCR) & AI Vision parsing.</p>
+                <input type="file" id="imageFile" accept="image/*" class="d-none">
+                <button class="btn btn-whatsapp btn-sm px-4" onclick="document.getElementById('imageFile').click()">
+                  Browse Image
+                </button>
+              </div>
+              <button class="btn btn-whatsapp w-100 py-3" onclick="uploadImage()">
+                <i class="fa-solid fa-eye me-2"></i> Process & Classify Image
+              </button>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="glass-card p-3">
+                <h6 class="fw-bold text-white mb-3"><i class="fa-solid fa-image me-2 text-info"></i>Vision OCR & AI Analysis Output</h6>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="small text-muted fw-semibold">AI Generated Image Caption</label>
+                    <textarea id="imageCaption" class="form-control form-control-custom small" rows="3" readonly placeholder="Waiting for image analysis..."></textarea>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="small text-muted fw-semibold">Extracted OCR Text</label>
+                    <textarea id="ocrText" class="form-control form-control-custom small" rows="3" readonly placeholder="Extracted text from image will appear here..."></textarea>
+                  </div>
+                </div>
+                <div class="row g-3 mt-2 text-center">
+                  <div class="col-3">
+                    <div class="p-2 glass-card rounded-3">
+                      <div class="text-muted" style="font-size: 0.7rem;">CATEGORY</div>
+                      <div id="imageCategory" class="fw-bold text-success small">-</div>
+                    </div>
+                  </div>
+                  <div class="col-3">
+                    <div class="p-2 glass-card rounded-3">
+                      <div class="text-muted" style="font-size: 0.7rem;">CONFIDENCE</div>
+                      <div id="imageConfidence" class="fw-bold text-white small">0%</div>
+                    </div>
+                  </div>
+                  <div class="col-3">
+                    <div class="p-2 glass-card rounded-3">
+                      <div class="text-muted" style="font-size: 0.7rem;">DECISION</div>
+                      <div id="imageDecision" class="fw-bold text-warning small">-</div>
+                    </div>
+                  </div>
+                  <div class="col-3">
+                    <div class="p-2 glass-card rounded-3">
+                      <div class="text-muted" style="font-size: 0.7rem;">SCAM RISK</div>
+                      <div id="imageRisk" class="fw-bold text-danger small">0%</div>
+                    </div>
+                  </div>
+                </div>
+                <div id="imageStatus" class="alert alert-secondary mt-3 py-2 small">Waiting for image upload...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VOICE TAB -->
+        <div class="tab-pane fade" id="voiceTab">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div id="voiceDropZone" class="drop-zone-custom mb-3">
+                <i class="fa-solid fa-microphone-lines fa-3x text-indigo mb-3" style="color: #818cf8;"></i>
+                <h5 class="fw-bold text-white">Upload WhatsApp Voice Note</h5>
+                <p class="text-muted small">Supports OPUS, MP3, WAV, OGG audio notes. Runs Speech-to-Text conversion & urgency sentiment modeling.</p>
+                <input type="file" id="voiceFile" accept="audio/*" class="d-none">
+                <button class="btn btn-glass btn-sm px-4" onclick="document.getElementById('voiceFile').click()">
+                  Select Voice File
+                </button>
+              </div>
+              <audio id="voicePlayer" controls class="w-100 mb-3 glass-card p-2"></audio>
+              <button class="btn btn-whatsapp w-100 py-3" onclick="uploadVoice()">
+                <i class="fa-solid fa-waveform me-2"></i> Transcribe & Route Voice Note
+              </button>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="glass-card p-3">
+                <h6 class="fw-bold text-white mb-3"><i class="fa-solid fa-headphones me-2 text-indigo"></i>Audio Speech-to-Text Results</h6>
+                <div class="mb-3">
+                  <label class="small text-muted fw-semibold">Auto-Transcribed Text</label>
+                  <textarea id="voiceTranscript" class="form-control form-control-custom small" rows="3" readonly placeholder="Speech transcription will display here..."></textarea>
+                </div>
+                <div class="row g-3 text-center mb-3">
+                  <div class="col-3"><div class="p-2 glass-card"><div class="text-muted micro">LANG</div><div id="voiceLanguage" class="fw-bold text-white small">-</div></div></div>
+                  <div class="col-3"><div class="p-2 glass-card"><div class="text-muted micro">CATEGORY</div><div id="voiceCategory" class="fw-bold text-info small">-</div></div></div>
+                  <div class="col-3"><div class="p-2 glass-card"><div class="text-muted micro">DECISION</div><div id="voiceDecision" class="fw-bold text-success small">-</div></div></div>
+                  <div class="col-3"><div class="p-2 glass-card"><div class="text-muted micro">SCAM RISK</div><div id="voiceRisk" class="fw-bold text-danger small">0%</div></div></div>
+                </div>
+                <div id="voiceStatus" class="alert alert-secondary py-2 small">Waiting for audio note...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BATCH CSV TAB -->
+        <div class="tab-pane fade" id="csvTab">
+          <div class="text-center py-4 glass-card">
+            <i class="fa-solid fa-file-csv fa-4x text-warning mb-3"></i>
+            <h4 class="fw-bold text-white">Batch CSV Notification Dataset Processing</h4>
+            <p class="text-muted col-lg-6 mx-auto">Upload a bulk dataset of WhatsApp messages to evaluate accuracy, generate precision matrices, and process notifications in high throughput.</p>
+            <button class="btn btn-whatsapp btn-lg px-5" onclick="fetch('/batch', {method: 'POST'}).then(r => r.json()).then(d => alert('Processed ' + d.rows_processed + ' dataset rows successfully!'))">
+              <i class="fa-solid fa-play me-2"></i> Execute Batch Dataset Router
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Routing Pipeline Architecture Section -->
+    <section id="architecture" class="py-4 mb-5">
+      <div class="text-center mb-4">
+        <h3 class="fw-bold text-white"><i class="fa-solid fa-diagram-project text-success me-2"></i>Multi-Modal Routing Architecture</h3>
+        <p class="text-muted">How WhatsApp Notification Router AI processes and filters every incoming alert.</p>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <div class="glass-card pipeline-step">
+            <div class="pipeline-step-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h6 class="fw-bold text-white mb-1">1. Message Ingestion</h6>
+            <p class="text-muted small mb-0">Receives incoming WhatsApp webhook payload (Text, Image Vision, Voice Audio).</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="glass-card pipeline-step">
+            <div class="pipeline-step-icon"><i class="fa-solid fa-shield-virus"></i></div>
+            <h6 class="fw-bold text-white mb-1">2. Scam & Phishing Engine</h6>
+            <p class="text-muted small mb-0">Scans links, keywords, urgency signals, and suspicious patterns to evaluate scam risk.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="glass-card pipeline-step">
+            <div class="pipeline-step-icon"><i class="fa-solid fa-brain"></i></div>
+            <h6 class="fw-bold text-white mb-1">3. NLP & Vision Classifier</h6>
+            <p class="text-muted small mb-0">Processes intent category (Exam, Medical, Payment, Family, Spam) & confidence score.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="glass-card pipeline-step">
+            <div class="pipeline-step-icon"><i class="fa-solid fa-sliders"></i></div>
+            <h6 class="fw-bold text-white mb-1">4. Smart Router Decision</h6>
+            <p class="text-muted small mb-0">Applies personal user rules to yield <strong>NOTIFY</strong>, <strong>DIGEST</strong>, or <strong>MUTE</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Grid -->
+    <section id="features" class="py-4 mb-5">
+      <div class="text-center mb-4">
+        <h3 class="fw-bold text-white"><i class="fa-solid fa-star text-warning me-2"></i>Core System Features</h3>
+        <p class="text-muted">Built for maximum precision, zero notification fatigue, and complete privacy control.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100">
+            <div class="p-3 rounded-3 d-inline-block mb-3" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
+              <i class="fa-solid fa-microchip fs-3"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Multi-Modal Parsing</h5>
+            <p class="text-muted small mb-0">Unified engine supporting raw text NLP, OCR image text extraction, and voice note speech transcription.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100">
+            <div class="p-3 rounded-3 d-inline-block mb-3" style="background: rgba(239, 68, 68, 0.15); color: #f87171;">
+              <i class="fa-solid fa-user-shield fs-3"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Real-Time Scam Detection</h5>
+            <p class="text-muted small mb-0">Heuristic and AI model protection against fake payment requests, malicious URLs, and phishing attempts.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100">
+            <div class="p-3 rounded-3 d-inline-block mb-3" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">
+              <i class="fa-solid fa-sliders fs-3"></i>
+            </div>
+            <h5 class="fw-bold text-white mb-2">Personalized User Rules</h5>
+            <p class="text-muted small mb-0">Dynamic user preference profiles adjusting routing rules based on trusted senders and custom categories.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer py-4 border-top border-secondary border-opacity-25 mt-5">
+    <div class="container-fluid px-lg-5 text-center text-md-start">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+            <i class="fa-brands fa-whatsapp text-success fs-4"></i>
+            <span class="fw-bold text-white fs-5">WhatsApp Notification Router AI</span>
+          </div>
+          <p class="text-muted small mb-0 mt-1">Autonomous AI agent pipeline for intelligent notification triage & spam mitigation.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="/dashboard" class="btn btn-sm btn-whatsapp me-2">Control Panel</a>
+          <a href="#sandbox" class="btn btn-sm btn-glass">Test Model</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

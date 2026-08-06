@@ -1,0 +1,11 @@
+message_id,user_id,sender,message_text,media_type,group,category
+m1,demo-user,Mom,Hey dear please call me as soon as you see this. It is an emergency!,text,Family Group,family
+m2,demo-user,College Admin,The end semester project submission deadline is tomorrow at 5 PM.,text,CSE 3rd Year,education
+m3,demo-user,Amazon Deals,Get flat 50% off on all electronics today only! Buy now: http://amzn.to/scam,text,,shopping
+m4,demo-user,HDFC Bank,Your payment of Rs 1500 for invoice #89283 is due by today evening. Please pay via UPI.,text,,payment
+m5,demo-user,Random Number,Dear Customer you have won a lottery of $100000. Send your OTP to claim your prize now!,text,,scam
+m6,demo-user,Project Lead,Let's schedule a meeting today at 3 PM to review the dashboard integration status.,text,Work Project,meeting
+m7,demo-user,Unknown Sender,Hello there! How are you doing?,text,,personal
+m8,demo-user,Friend,image_caption_of_a_scenic_view,image,,personal
+m9,demo-user,Spam Sender,Subscribe to our newsletter for daily memes and updates!,text,Jokes & Memes,spam
+m10,demo-user,Boss,We have an urgent meeting in the conference room in 5 minutes.,text,Work Project,meeting

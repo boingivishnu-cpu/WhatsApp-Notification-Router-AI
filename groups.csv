@@ -1,0 +1,5 @@
+group_id,group_name,muted,pinned,mentioned
+g1,CSE 3rd Year,false,true,true
+g2,Family Group,false,true,false
+g3,Jokes & Memes,true,false,false
+g4,Work Project,false,true,true

@@ -1,0 +1,11 @@
+message_id,action,message_type,reason,confidence,evidence_message_ids
+m1,notify,urgent,Emergency detected,1.0,none
+m2,notify,unknown,Upcoming event,1.0,none
+m3,notify,urgent,Upcoming event,0.9,none
+m4,notify,payment,Trusted payment reminder,1.0,none
+m5,mute,scam,High scam probability,0.9,none
+m6,notify,event,Upcoming event,0.95,none
+m7,digest,greeting,Casual greeting,0.7,none
+m8,digest,unknown,Image processing coming soon,0.5,none
+m9,mute,spam,Spam newsletter,0.9,none
+m10,notify,urgent,Emergency detected,1.0,none
